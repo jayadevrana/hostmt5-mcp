@@ -4,13 +4,13 @@
 
 An MCP server for **MetaTrader 5**. It lets Claude, ChatGPT, Cursor, VS Code and other MCP clients work with your MT5 accounts hosted on [HostMT5](https://hostmt5.com): read accounts, prices and history, trade, write MQL5 Expert Advisors and compile, run and tune them, read their logs, stop and resume trading, and set up copy trading, TradingView webhooks and alerts.
 
-HostMT5 runs a real MT5 terminal for each account in the cloud, so your EAs keep trading 24/7 without your PC. It works with any broker that offers MT5, demo or live. **HostMT5 is free during launch** (up to 3 MT5 accounts, no card).
+HostMT5 runs a real MT5 terminal for each account in the cloud, so your EAs keep trading 24/7 without your PC. It works with any broker that offers MT5, demo or live. It costs 7 USDT per MT5 account a month (35 for 6 months, 60 for a year), with a 2-day free trial of up to 2 accounts, no card.
 
 > ⚠️ Orders placed on a live account are real. The trading tools say so in their descriptions. Start on a demo account, or use a read-only key.
 
 ## Get a key
 
-1. Create a free account at [hostmt5.com](https://hostmt5.com) and add an MT5 account.
+1. Start the free trial at [hostmt5.com](https://hostmt5.com) and add an MT5 account.
 2. In the dashboard, open **AI & API** and create an API key (`mc_...`).
 
 A **read-only key** gives the assistant only the read tools: use one when you want analysis without any chance of a trade.
@@ -134,7 +134,7 @@ The live list with descriptions: [hostmt5.com/docs#mcp](https://hostmt5.com/docs
 
 Every tool is one call to the HostMT5 API with your key, so the assistant gets exactly the checks, limits and key scope the dashboard has. If you add an MT5 account through `add_account`, the assistant sees the password you give it; add accounts in the dashboard instead to keep the password out of the chat.
 
-More: [Let an AI assistant work with your MT5 account](https://hostmt5.com/learn/mt5-ai-assistant-mcp) · [Run an MT5 EA 24/7 without your PC](https://hostmt5.com/learn/run-mt5-ea-24-7) · [Free MT5 VPS](https://hostmt5.com/learn/free-mt5-vps) · [API docs](https://hostmt5.com/docs)
+More: [Let an AI assistant work with your MT5 account](https://hostmt5.com/learn/mt5-ai-assistant-mcp) · [Run an MT5 EA 24/7 without your PC](https://hostmt5.com/learn/run-mt5-ea-24-7) · [MT5 hosting compared](https://hostmt5.com/learn/best-mt5-hosting) · [Free MT5 VPS: what is really free](https://hostmt5.com/learn/free-mt5-vps) · [API docs](https://hostmt5.com/docs)
 
 ## Licence
 
