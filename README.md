@@ -10,12 +10,12 @@ HostMT5 runs a real MT5 terminal for each account in the cloud, so your EAs keep
 
 > ⚠️ Orders placed on a live account are real. The trading tools say so in their descriptions. Start on a demo account, or use a read-only key.
 
-## Get a key
+## Start
 
 1. Sign up at [hostmt5.com](https://hostmt5.com/signup), choose a plan and add your MT5 account on the website. Never type your broker password in a chat.
-2. In the dashboard, open **AI & API** and create an API key (`mc_...`).
+2. Add `https://hostmt5.com/mcp` as a connector in your AI app, sign in to HostMT5 when it opens and choose **Read only** or **Read and trade**. There is no key to copy, and you can disconnect the app at any time.
 
-A **read-only key** gives the assistant only the read tools: use one when you want analysis without any chance of a trade.
+Apps without OAuth sign-in use an API key (`mc_...`) from **AI & API** in the dashboard. A **read-only key** gives the assistant only the read tools.
 
 ## Connect: remote URL (recommended)
 
@@ -23,13 +23,15 @@ HostMT5 hosts the MCP server itself. Nothing to install.
 
 | | |
 |---|---|
-| URL | `https://hostmt5.com/mcp` with header `Authorization: Bearer mc_your_key` (Streamable HTTP) |
-| URL-only apps | `https://hostmt5.com/mcp/mc_your_key`. The URL then is the password, so keep it private. |
+| Sign-in (easiest) | `https://hostmt5.com/mcp` (Streamable HTTP, OAuth 2.1 with PKCE) |
+| With a key | the same URL with header `Authorization: Bearer mc_your_key` |
+| URL-only apps without sign-in | `https://hostmt5.com/mcp/mc_your_key`. The URL then is the password, so keep it private. |
+| Tool list only | `https://hostmt5.com/mcp/public`, no account needed |
 
 **Claude Code**
 
 ```
-claude mcp add --transport http hostmt5 https://hostmt5.com/mcp --header "Authorization: Bearer mc_your_key"
+claude mcp add --transport http hostmt5 https://hostmt5.com/mcp
 ```
 
 **Claude.ai and ChatGPT** (step by step: [Claude](https://hostmt5.com/learn/connect-mt5-to-claude), [ChatGPT](https://hostmt5.com/learn/connect-mt5-to-chatgpt))
@@ -38,7 +40,7 @@ claude mcp add --transport http hostmt5 https://hostmt5.com/mcp --header "Author
 Claude.ai: Settings → Connectors → Add custom connector
 ChatGPT:   Settings → Connectors → Advanced → Developer mode → Create
 
-Server URL:  https://hostmt5.com/mcp/mc_your_key
+Server URL:  https://hostmt5.com/mcp   (then sign in to HostMT5)
 ```
 
 **Cursor** (`~/.cursor/mcp.json`)
@@ -109,7 +111,7 @@ Without a valid key the bridge still answers `initialize` and `tools/list`, so c
 
 ## Tools (49)
 
-An app can connect to `https://hostmt5.com/mcp` and read this list without a key. Using an account needs your key.
+An app can read this list at `https://hostmt5.com/mcp/public` without an account. Apps connected by sign-in do not get `add_account` and `relogin_account`, so a broker password never passes through them.
 
 Every tool takes the `account_id` from `get_overview` where it acts on one account.
 
@@ -144,7 +146,7 @@ More: [Let an AI assistant work with your MT5 account](https://hostmt5.com/learn
 
 ## Limits
 
-MetaTrader 5 only. No one-click OAuth sign-in yet. From about three accounts, a VPS you run yourself can cost less.
+MetaTrader 5 only. From about three accounts, a VPS you run yourself can cost less.
 
 ## Licence
 

@@ -3,7 +3,7 @@
     "name": "com.hostmt5/mt5",
     "title": "HostMT5: hosted MetaTrader 5",
     "description": "Hosted MetaTrader 5 for AI apps, from 7 USDT a month: trade, backtest, run EAs. Nothing to install.",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "websiteUrl": "https://hostmt5.com/learn/mt5-ai-assistant-mcp",
     "repository": {
         "url": "https://github.com/jayadevrana/hostmt5-mcp",
@@ -22,17 +22,17 @@
             "headers": [
                 {
                     "name": "Authorization",
-                    "isRequired": true,
+                    "isRequired": false,
                     "isSecret": true,
                     "value": "Bearer {api_key}",
                     "variables": {
                         "api_key": {
                             "description": "HostMT5 API key (mc_...)",
-                            "isRequired": true,
+                            "isRequired": false,
                             "isSecret": true
                         }
                     },
-                    "description": "Bearer followed by your HostMT5 API key (dashboard, AI & API). A Read-only key sees only the read tools."
+                    "description": "Only for apps without OAuth sign-in: Bearer followed by your HostMT5 API key. A Read-only key sees only the read tools."
                 }
             ]
         }
