@@ -1,0 +1,40 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.hostmt5/mt5",
+    "title": "HostMT5: hosted MetaTrader 5",
+    "description": "Hosted MetaTrader 5 for AI apps, from 7 USDT a month: trade, backtest, run EAs. Nothing to install.",
+    "version": "1.0.0",
+    "websiteUrl": "https://hostmt5.com/learn/mt5-ai-assistant-mcp",
+    "repository": {
+        "url": "https://github.com/jayadevrana/hostmt5-mcp",
+        "source": "github"
+    },
+    "icons": [
+        {
+            "src": "https://hostmt5.com/assets/logo.png",
+            "mimeType": "image/png"
+        }
+    ],
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://hostmt5.com/mcp",
+            "headers": [
+                {
+                    "name": "Authorization",
+                    "isRequired": true,
+                    "isSecret": true,
+                    "value": "Bearer {api_key}",
+                    "variables": {
+                        "api_key": {
+                            "description": "HostMT5 API key (mc_...)",
+                            "isRequired": true,
+                            "isSecret": true
+                        }
+                    },
+                    "description": "Bearer followed by your HostMT5 API key (dashboard, AI & API). A Read-only key sees only the read tools."
+                }
+            ]
+        }
+    ]
+}

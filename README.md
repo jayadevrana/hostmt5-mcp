@@ -4,13 +4,15 @@
 
 An MCP server for **MetaTrader 5**. It lets Claude, ChatGPT, Cursor, VS Code and other MCP clients work with your MT5 accounts hosted on [HostMT5](https://hostmt5.com): read accounts, prices and history, trade, write MQL5 Expert Advisors and compile, run and tune them, read their logs, stop and resume trading, and set up copy trading, TradingView webhooks and alerts.
 
-HostMT5 runs a real MT5 terminal for each account in the cloud, so your EAs keep trading 24/7 without your PC. It works with any broker that offers MT5, demo or live. It costs 7 USDT per MT5 account a month (35 for 6 months, 60 for a year), with a 2-day free trial of up to 2 accounts, no card.
+HostMT5 runs a real MT5 terminal for each account in the cloud, so your EAs keep trading 24/7 without your PC. It works with any broker that offers MT5, demo or live. It costs 7 USDT per MT5 account a month (35 for 6 months, 60 for a year), paid before you add the account; a payment can be refunded within 7 days, once per customer.
+
+**Nothing to install:** no VPS, no Windows, no bridge software. It is the lowest price we found for one hosted MT5 account ([price comparison](https://hostmt5.com/learn/cheapest-mt5-vps), [MT5 MCP servers compared](https://hostmt5.com/learn/best-mt5-mcp-servers), checked 24 December 2026).
 
 > ⚠️ Orders placed on a live account are real. The trading tools say so in their descriptions. Start on a demo account, or use a read-only key.
 
 ## Get a key
 
-1. Start the free trial at [hostmt5.com](https://hostmt5.com) and add an MT5 account.
+1. Sign up at [hostmt5.com](https://hostmt5.com/signup), choose a plan and add your MT5 account on the website. Never type your broker password in a chat.
 2. In the dashboard, open **AI & API** and create an API key (`mc_...`).
 
 A **read-only key** gives the assistant only the read tools: use one when you want analysis without any chance of a trade.
@@ -30,7 +32,7 @@ HostMT5 hosts the MCP server itself. Nothing to install.
 claude mcp add --transport http hostmt5 https://hostmt5.com/mcp --header "Authorization: Bearer mc_your_key"
 ```
 
-**Claude.ai and ChatGPT**
+**Claude.ai and ChatGPT** (step by step: [Claude](https://hostmt5.com/learn/connect-mt5-to-claude), [ChatGPT](https://hostmt5.com/learn/connect-mt5-to-chatgpt))
 
 ```
 Claude.ai: Settings → Connectors → Add custom connector
@@ -105,7 +107,9 @@ Some apps, such as Claude Desktop with a JSON config, only start MCP servers as 
 
 Without a valid key the bridge still answers `initialize` and `tools/list`, so clients and directories can inspect it; every tool call then returns the key error.
 
-## Tools (39)
+## Tools (49)
+
+An app can connect to `https://hostmt5.com/mcp` and read this list without a key. Using an account needs your key.
 
 Every tool takes the `account_id` from `get_overview` where it acts on one account.
 
@@ -116,6 +120,8 @@ Every tool takes the `account_id` from `get_overview` where it acts on one accou
 | Market data | `find_symbols`, `symbol_info`, `get_quotes`, `get_bars` (M1 to MN1), `get_ticks` |
 | Positions, orders, history | `get_positions`, `get_orders`, `get_history`, `place_order` (market, limit, stop; real on live accounts), `modify_position`, `close_position` (full or partial), `close_positions`, `cancel_order` |
 | Expert Advisors | `list_eas`, `upload_ea` (MQL5 source compiled on the server, errors with line numbers; or a .ex5), `get_ea_source`, `ea_inputs`, `attach_ea`, `set_ea_inputs`, `remove_ea`, `get_logs` (Experts and Journal) |
+| All accounts at once | `get_portfolio`, `order_all_accounts`, `close_all_accounts`, `trading_all_accounts`, `get_api_activity` |
+| Backtests | `run_backtest`, `run_optimization`, `get_backtest`, `list_backtests`, `stop_backtest` (MT5's own Strategy Tester) |
 | Copy trading | `start_copying` (multiplier, fixed, balance, equity, risk and more; max lot, reverse), `update_copying` (change, pause, resume), `stop_copying` |
 | TradingView webhooks | `get_webhooks`, `create_webhook`, `webhook_settings`, `send_signal` |
 | Alerts | `get_alerts`, `set_alerts` (email, Telegram, auto-restart, drawdown and margin level) |
@@ -135,6 +141,10 @@ The live list with descriptions: [hostmt5.com/docs#mcp](https://hostmt5.com/docs
 Every tool is one call to the HostMT5 API with your key, so the assistant gets exactly the checks, limits and key scope the dashboard has. If you add an MT5 account through `add_account`, the assistant sees the password you give it; add accounts in the dashboard instead to keep the password out of the chat.
 
 More: [Let an AI assistant work with your MT5 account](https://hostmt5.com/learn/mt5-ai-assistant-mcp) · [Run an MT5 EA 24/7 without your PC](https://hostmt5.com/learn/run-mt5-ea-24-7) · [MT5 hosting compared](https://hostmt5.com/learn/best-mt5-hosting) · [Free MT5 VPS: what is really free](https://hostmt5.com/learn/free-mt5-vps) · [API docs](https://hostmt5.com/docs)
+
+## Limits
+
+MetaTrader 5 only. No one-click OAuth sign-in yet. From about three accounts, a VPS you run yourself can cost less.
 
 ## Licence
 

@@ -16,7 +16,7 @@ Without a valid key the bridge still answers initialize and tools/list (from the
 clients and directories can inspect it; tool calls then return the key error."""
 import json, os, sys, urllib.error, urllib.request
 
-__version__ = '2.0.0'
+__version__ = '2.0.1'
 BASE = os.environ.get('HOSTMT5_URL', 'https://hostmt5.com').rstrip('/')
 URL = BASE + '/mcp'
 KEY = os.environ.get('HOSTMT5_KEY', '').strip()
